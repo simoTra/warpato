@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<!--
+  INSTAGRAM STORY TEMPLATE — Product
+  Dimensions: 1080×1920px (9:16)
+
+  HOW TO USE:
+  1. Open in browser
+  2. Set browser zoom to 100%
+  3. Use DevTools to set viewport to 1080×1920
+  4. Replace the .img-placeholder div with an <img> tag
+  5. Edit the caption text in .story-product-name and .story-product-caption
+  6. Screenshot the .story wrapper
+  OR: Print > Save as PDF (no margin)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Warpato — Story Template: Product</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark:   #1A1A1A;
+      --light:  #F4F4F4;
+      --accent: #FF4400;
+      --gray:   #757575;
+      --blue:   #D1E0E8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #888;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Jost', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 40px 0;
+    }
+
+    .story {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: var(--dark);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- TOP HALF: image ---- */
+    .story-image {
+      flex: 0 0 1080px; /* square = top 56% */
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: #242424;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    .img-placeholder svg { opacity: 0.18; }
+    .img-placeholder span {
+      font-size: 22px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.18);
+    }
+    /* Replace placeholder with: <img class="product-photo" src="..." alt=""> */
+    .story-image img.product-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ---- BOTTOM HALF: dark panel ---- */
+    .story-panel {
+      flex: 1;
+      background: var(--dark);
+      border-top: 5px solid var(--accent);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 80px 80px 100px;
+      overflow: hidden;
+    }
+
+    /* Pattern strip in panel */
+    .story-panel-pattern {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 260px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .story-panel-pattern img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: bottom;
+      opacity: 0.08;
+    }
+
+    .story-panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .story-object-label {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .story-panel-logo img {
+      height: 26px;
+      width: auto;
+    }
+
+    .story-product-name {
+      font-size: 88px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--light);
+      line-height: 1;
+      /* Edit name here */
+    }
+
+    .story-product-caption {
+      font-size: 26px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.06em;
+      line-height: 1.5;
+      max-width: 720px;
+    }
+
+    .story-panel-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .story-handle {
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+    .story-cta {
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 4px;
+    }
+
+    @media print {
+      body { margin: 0; background: none; padding: 0; }
+      .story { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="story">
+
+    <div class="story-image">
+      <!-- Replace this div with: <img class="product-photo" src="path/to/photo.jpg" alt="Object name"> -->
+      <div class="img-placeholder">
+        <svg width="96" height="96" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="92" height="92" stroke="white" stroke-width="2" stroke-dasharray="8 6"/>
+          <circle cx="32" cy="32" r="11" stroke="white" stroke-width="2"/>
+          <path d="M2 66L30 42L48 56L70 36L94 66" stroke="white" stroke-width="2"/>
+        </svg>
+        <span>Product image</span>
+      </div>
+    </div>
+
+    <div class="story-panel">
+      <div class="story-panel-pattern">
+        <img src="./pattern/pattern3.svg" alt="" aria-hidden="true">
+      </div>
+
+      <div class="story-panel-top">
+        <span class="story-object-label">New Object</span>
+        <div class="story-panel-logo">
+          <img src="./logo/mainLogoWhite.svg" alt="Warpato">
+        </div>
+      </div>
+
+      <!-- Edit object name here -->
+      <h2 class="story-product-name">Object<br>01</h2>
+
+      <!-- Edit caption here -->
+      <p class="story-product-caption">Side table — PLA, recycled filament.<br>Process visible by design. Milano, 2025.</p>
+
+      <div class="story-panel-bottom">
+        <span class="story-handle">@warpato</span>
+        <span class="story-cta">See more</span>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

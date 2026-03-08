@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!--
+  INSTAGRAM STORY TEMPLATE — Brand Mark
+  Dimensions: 1080×1920px (9:16)
+
+  HOW TO USE:
+  1. Open in browser
+  2. Set browser zoom to 100%
+  3. Use DevTools to set viewport to 1080×1920
+  4. Screenshot the .story wrapper
+  OR: Print > Save as PDF (no margin)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Warpato — Story Template: Brand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark:   #1A1A1A;
+      --light:  #F4F4F4;
+      --accent: #FF4400;
+      --gray:   #757575;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #888;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Jost', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 40px 0;
+    }
+
+    .story {
+      width: 1080px;
+      height: 1920px;
+      position: relative;
+      background: var(--accent);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Diagonal pattern overlay */
+    .story-pattern {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    /* Top label */
+    .story-top {
+      position: absolute;
+      top: 100px;
+      left: 80px;
+      right: 80px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .story-label {
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+    .story-year {
+      font-size: 20px;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* Center content */
+    .story-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 60px;
+    }
+    .story-logo {
+      width: 860px;
+      height: auto;
+    }
+    .story-tagline {
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+    }
+
+    /* Horizontal accent */
+    .story-rule {
+      width: 80px;
+      height: 4px;
+      background: rgba(255,255,255,0.6);
+    }
+
+    /* Bottom */
+    .story-bottom {
+      position: absolute;
+      bottom: 120px;
+      left: 80px;
+      right: 80px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .story-handle {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+    .story-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+    }
+
+    /* Orange bar at very bottom */
+    .story-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      height: 8px;
+      background: rgba(0,0,0,0.2);
+    }
+
+    @media print {
+      body { margin: 0; background: none; padding: 0; }
+      .story { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="story">
+    <img class="story-pattern" src="./pattern/pattern1.svg" alt="" aria-hidden="true">
+
+    <div class="story-top">
+      <span class="story-label">Milano</span>
+      <span class="story-year">2025</span>
+    </div>
+
+    <div class="story-center">
+      <!-- Light version logo (orange bg) — Slide 09 has dark text on light bg, may not read well.
+           If logo appears unreadable, swap to a white/inverted version or use inline SVG. -->
+      <img class="story-logo" src="./logo/mainLogoWhite.svg" alt="Warpato">
+      <div class="story-rule"></div>
+      <p class="story-tagline">design constrained by making</p>
+    </div>
+
+    <div class="story-bottom">
+      <span class="story-handle">@warpato</span>
+      <div class="story-dot"></div>
+    </div>
+
+    <div class="story-bar"></div>
+  </div>
+</body>
+</html>

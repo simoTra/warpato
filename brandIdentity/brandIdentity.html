@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warpato - Brand Identity Guidelines</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&family=Inter:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ---- TOKENS ---- */
+    :root {
+      --dark: #1A1A1A;
+      --light: #F4F4F4;
+      --accent: #FF4400;
+      --gray: #757575;
+      --blue: #D1E0E8;
+      --white: #FFFFFF;
+
+      --font-display: 'Jost', sans-serif;
+      --font: 'Inter', sans-serif;
+      --tracking-wide: 0.15em;
+      --tracking-wider: 0.25em;
+    }
+
+    /* ---- RESET ---- */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--light);
+      color: var(--dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ---- SHARED ---- */
+    .slide {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 64px;
+    }
+
+    .slide-number {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 8px;
+    }
+
+    .slide-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 64px;
+    }
+
+    .rule {
+      width: 40px;
+      height: 3px;
+      background: var(--accent);
+      margin-bottom: 48px;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.08);
+      margin: 48px 0;
+    }
+
+    .divider-light {
+      width: 100%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+      margin: 48px 0;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(26, 26, 26, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-logo img {
+      height: 24px;
+      width: auto;
+    }
+
+    .nav-doc-label {
+      font-size: 11px;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.25);
+      padding-left: 20px;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* ======================================
+       01 - COVER
+    ====================================== */
+    #cover {
+      background: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cover-pattern {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .cover-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 140px 64px 80px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: auto;
+    }
+
+    .cover-doc-meta {
+      text-align: right;
+    }
+
+    .cover-doc-meta p {
+      font-size: 11px;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.25);
+      line-height: 2;
+    }
+
+    .cover-center {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      padding: 80px 0;
+    }
+
+    .cover-logo {
+      width: min(680px, 75vw);
+      height: auto;
+    }
+
+    .cover-headline {
+      font-family: var(--font);
+      font-size: clamp(13px, 1.2vw, 16px);
+      font-weight: 300;
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      max-width: 500px;
+      line-height: 2;
+    }
+
+    .cover-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 32px;
+    }
+
+    .cover-bottom-label {
+      font-size: 11px;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    .cover-accent-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--accent);
+    }
+
+    /* ======================================
+       02 - BRAND STATEMENT
+    ====================================== */
+    #statement {
+      background: var(--white);
+    }
+
+    .statement-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 100px;
+      align-items: start;
+    }
+
+    .statement-headline {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--dark);
+      margin-bottom: 40px;
+    }
+
+    .statement-headline strong {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .statement-body {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: #555;
+    }
+
+    .statement-body p+p {
+      margin-top: 1.4em;
+    }
+
+    .statement-right {
+      border-left: 1px solid rgba(0, 0, 0, 0.08);
+      padding-left: 60px;
+    }
+
+    .statement-pull {
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--dark);
+      font-style: italic;
+      margin-bottom: 32px;
+    }
+
+    .statement-pull em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .statement-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 40px;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border: 1.5px solid rgba(0, 0, 0, 0.15);
+      color: var(--gray);
+    }
+
+    .tag-accent {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ======================================
+       03 - LOGO
+    ====================================== */
+    #logo {
+      background: var(--light);
+    }
+
+    .logo-variants {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-bottom: 3px;
+    }
+
+    .logo-cell {
+      padding: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      min-height: 320px;
+    }
+
+    .logo-cell-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--gray);
+      text-align: center;
+    }
+
+    .logo-cell img {
+      width: min(320px, 60%);
+      height: auto;
+    }
+
+    .bg-light {
+      background: var(--white);
+    }
+
+    .bg-dark {
+      background: var(--dark);
+    }
+
+    .bg-accent {
+      background: var(--accent);
+    }
+
+    .bg-blue {
+      background: var(--blue);
+    }
+
+    .label-dark {
+      color: rgba(255, 255, 255, 0.4) !important;
+    }
+
+    .label-accent {
+      color: rgba(255, 255, 255, 0.6) !important;
+    }
+
+    .label-light {
+      color: rgba(255, 255, 255, 0, 1) !important;
+    }
+
+    .logo-rules {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+
+    .logo-rule-card {
+      background: var(--white);
+      padding: 40px 36px;
+      border-top: 3px solid transparent;
+    }
+
+    .logo-rule-card.do {
+      border-color: #2DB353;
+    }
+
+    .logo-rule-card.dont {
+      border-color: #CC0000;
+    }
+
+    .logo-rule-card.note {
+      border-color: var(--accent);
+    }
+
+    .logo-rule-status {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 16px;
+    }
+
+    .logo-rule-card.do .logo-rule-status {
+      color: #2DB353;
+    }
+
+    .logo-rule-card.dont .logo-rule-status {
+      color: #CC0000;
+    }
+
+    .logo-rule-card.note .logo-rule-status {
+      color: var(--accent);
+    }
+
+    .logo-rule-text {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: #444;
+    }
+
+    .clearspace-demo {
+      width: 100%;
+      aspect-ratio: 3/1;
+      border: 1.5px dashed rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .clearspace-demo img {
+      width: 55%;
+      height: auto;
+    }
+
+    .clearspace-line-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(255, 68, 0, 0.3);
+      pointer-events: none;
+    }
+
+    .clearspace-line-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(255, 68, 0, 0.3);
+      pointer-events: none;
+    }
+
+    .clearspace-line-h.top {
+      top: 18%;
+    }
+
+    .clearspace-line-h.bottom {
+      bottom: 18%;
+    }
+
+    .clearspace-line-v.left {
+      left: 14%;
+    }
+
+    .clearspace-line-v.right {
+      right: 14%;
+    }
+
+    /* ======================================
+       04 - COLOR
+    ====================================== */
+    #color {
+      background: var(--white);
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
+      margin-bottom: 48px;
+    }
+
+    .color-swatch {
+      aspect-ratio: 1/1.4;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .color-swatch-name {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .color-swatch-hex {
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .color-swatch-role {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      margin-top: 8px;
+      opacity: 0.6;
+    }
+
+    .sw-dark {
+      background: var(--dark);
+      color: white;
+    }
+
+    .sw-light {
+      background: var(--light);
+      color: var(--dark);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .sw-accent {
+      background: var(--accent);
+      color: white;
+    }
+
+    .sw-gray {
+      background: var(--gray);
+      color: white;
+    }
+
+    .sw-blue {
+      background: var(--blue);
+      color: var(--dark);
+    }
+
+    .color-usage {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+
+    .color-usage-item {
+      padding: 32px;
+      background: var(--light);
+    }
+
+    .color-usage-item h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .color-usage-item p {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: #555;
+    }
+
+    .color-pair {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 12px;
+    }
+
+    .color-pair-dot {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    /* ======================================
+       05 - TYPOGRAPHY
+    ====================================== */
+    #typography {
+      background: var(--light);
+    }
+
+    .type-specimen {
+      margin-bottom: 3px;
+      background: var(--white);
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .type-row:last-child {
+      border-bottom: none;
+    }
+
+    .type-meta {
+      padding: 32px 32px 32px 36px;
+      border-right: 1px solid rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .type-meta-name {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .type-meta-spec {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    .type-preview {
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+    }
+
+    .t-display {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 700;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--dark);
+      line-height: 1;
+    }
+
+    .t-heading {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dark);
+      line-height: 1.1;
+    }
+
+    .t-subheading {
+      font-family: var(--font-display);
+      font-size: clamp(16px, 2vw, 22px);
+      font-weight: 400;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--dark);
+    }
+
+    .t-body {
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.85;
+      color: #444;
+      max-width: 560px;
+    }
+
+    .t-label {
+      font-family: var(--font);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    .t-caption {
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--gray);
+    }
+
+    .type-rules {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3px;
+      margin-top: 3px;
+    }
+
+    .type-rule-card {
+      background: var(--white);
+      padding: 36px;
+    }
+
+    .type-rule-card h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .type-rule-card p {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: #555;
+    }
+
+    /* ======================================
+       06 - PATTERNS
+    ====================================== */
+    #patterns {
+      background: var(--dark);
+    }
+
+    #patterns .slide-number,
+    #patterns .slide-title {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    #patterns .slide-title {
+      color: var(--accent);
+    }
+
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      margin-bottom: 3px;
+    }
+
+    .pattern-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .pattern-card img.bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pattern-card-info {
+      position: relative;
+      z-index: 2;
+      padding: 28px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 100%);
+    }
+
+    .pattern-card-name {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: white;
+      margin-bottom: 6px;
+    }
+
+    .pattern-card-desc {
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.5;
+    }
+
+    .pattern-usage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+
+    .pattern-usage-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 36px;
+    }
+
+    .pattern-usage-card h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .pattern-usage-card p {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* ======================================
+       07 - VOICE & TONE
+    ====================================== */
+    #voice {
+      background: var(--white);
+    }
+
+    .voice-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+
+    .voice-column h3 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .voice-item {
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .voice-item:last-child {
+      border-bottom: none;
+    }
+
+    .voice-trait {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-top: 2px;
+    }
+
+    .voice-desc {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: #444;
+    }
+
+    .voice-examples {
+      margin-top: 40px;
+    }
+
+    .voice-example {
+      background: var(--light);
+      padding: 28px 32px;
+      margin-bottom: 3px;
+    }
+
+    .voice-example-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .voice-example-label.do {
+      color: #2DB353;
+    }
+
+    .voice-example-label.dont {
+      color: #CC0000;
+    }
+
+    .voice-example-text {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* ======================================
+       08 - USAGE EXAMPLES
+    ====================================== */
+    #usage {
+      background: var(--light);
+    }
+
+    .usage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+
+    .usage-card {
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .usage-card-preview {
+      width: 100%;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Mini instagram post mockup */
+    .mini-post {
+      width: 200px;
+      height: 200px;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .mini-post-pattern {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.2;
+    }
+
+    .mini-post-logo {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+    }
+
+    .mini-post-logo img {
+      height: 10px;
+      width: auto;
+    }
+
+    .mini-post-text {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 2;
+    }
+
+    .mini-post-text p {
+      font-size: 11px;
+      font-weight: 300;
+      line-height: 1.3;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .mini-post-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    /* Mini story mockup */
+    .mini-story {
+      width: 112px;
+      height: 200px;
+      background: var(--accent);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .mini-story-pattern {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.15;
+    }
+
+    .mini-story-logo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      width: 80%;
+    }
+
+    .mini-story-logo img {
+      width: 100%;
+    }
+
+    /* Mini letterhead */
+    .mini-letterhead {
+      width: 155px;
+      height: 200px;
+      background: var(--white);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .mini-lh-top {
+      background: var(--dark);
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 36px;
+    }
+
+    .mini-lh-top img {
+      height: 9px;
+      width: auto;
+    }
+
+    .mini-lh-top span {
+      font-size: 6px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .mini-lh-body {
+      padding: 14px;
+      flex: 1;
+    }
+
+    .mini-lh-line {
+      height: 5px;
+      background: rgba(0, 0, 0, 0.07);
+      border-radius: 2px;
+      margin-bottom: 6px;
+    }
+
+    .mini-lh-line:nth-child(2) {
+      width: 75%;
+    }
+
+    .mini-lh-line:nth-child(3) {
+      width: 90%;
+    }
+
+    .mini-lh-line:nth-child(4) {
+      width: 60%;
+    }
+
+    .mini-lh-footer {
+      background: var(--accent);
+      height: 4px;
+    }
+
+    /* Mini packaging */
+    .mini-packaging {
+      width: 140px;
+      height: 200px;
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .mini-packaging img {
+      width: 70%;
+    }
+
+    .mini-packaging-rule {
+      width: 24px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .mini-packaging-text {
+      font-size: 7px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .usage-card-info {
+      padding: 28px 32px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .usage-card-info h4 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .usage-card-info p {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: #666;
+    }
+
+    /* ======================================
+       FOOTER
+    ====================================== */
+    .doc-footer {
+      background: var(--dark);
+      padding: 48px 64px;
+      border-top: 4px solid var(--accent);
+    }
+
+    .doc-footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .doc-footer img {
+      height: 20px;
+      width: auto;
+      opacity: 0.7;
+    }
+
+    .doc-footer-meta {
+      font-size: 11px;
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ======================================
+       RESPONSIVE
+    ====================================== */
+    @media (max-width: 900px) {
+      .slide-inner {
+        padding: 80px 32px;
+      }
+
+      .cover-inner {
+        padding: 120px 32px 60px;
+      }
+
+      .statement-layout,
+      .voice-layout {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .statement-right {
+        border-left: none;
+        padding-left: 0;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        padding-top: 40px;
+      }
+
+      .color-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .logo-variants {
+        grid-template-columns: 1fr;
+      }
+
+      .logo-rules,
+      .pattern-grid,
+      .type-rules,
+      .pattern-usage-grid,
+      .color-usage {
+        grid-template-columns: 1fr;
+      }
+
+      .usage-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .type-row {
+        grid-template-columns: 1fr;
+      }
+
+      .type-meta {
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      }
+
+      nav {
+        padding: 14px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .color-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .constraints-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .logo-rules {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-left">
+      <div class="nav-logo">
+        <img src="./logo/mainLogoWhite.svg" alt="Warpato">
+      </div>
+      <span class="nav-doc-label">Brand Guidelines</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#logo">Logo</a></li>
+      <li><a href="#color">Color</a></li>
+      <li><a href="#typography">Type</a></li>
+      <li><a href="#patterns">Patterns</a></li>
+      <li><a href="#voice">Voice</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- 01 COVER -->
+  <section class="slide" id="cover">
+    <img class="cover-pattern" src="./pattern/pattern2.svg" alt="" aria-hidden="true">
+    <div class="cover-inner">
+      <div class="cover-top">
+        <img src="./logo/mainLogoWhite.svg" alt="Warpato" style="height: 28px; width: auto;">
+        <div class="cover-doc-meta">
+          <p>Brand Identity Guidelines</p>
+          <p>Version 1.0 - 2026</p>
+        </div>
+      </div>
+      <div class="cover-center">
+        <img class="cover-logo" src="./logo/mainLogoWhite.svg" alt="Warpato wordmark">
+        <p class="cover-headline">
+          Brand Identity Guidelines<br>
+          Colors · Typography · Logo · Patterns · Voice
+        </p>
+      </div>
+      <div class="cover-bottom">
+        <span class="cover-bottom-label">Torino - 2026</span>
+        <span class="cover-bottom-label">Design constrained by making</span>
+      </div>
+      <div class="cover-accent-bar"></div>
+    </div>
+  </section>
+
+
+  <!-- 02 BRAND STATEMENT -->
+  <section class="slide" id="statement">
+    <div class="slide-inner">
+      <p class="slide-number">02</p>
+      <p class="slide-title">Brand Statement</p>
+      <div class="statement-layout">
+        <div class="statement-left">
+          <h2 class="statement-headline">Design<br><strong>constrained</strong><br>by making.</h2>
+          <div class="rule"></div>
+          <div class="statement-body">
+            <p>Warpato is a design project born from the constraints of additive manufacturing. Every object begins with
+              the question: what shape does this process want to make?</p>
+            <p>Layer lines are not defects to be hidden. Fold radii are not compromises. Seams are not weaknesses.
+              They are the signature of a methodology that takes the making seriously.</p>
+            <p>The result is furniture and objects that are honest about how they came to be - not in spite of their
+              constraints, but because of them.</p>
+          </div>
+          <div class="statement-tags">
+            <span class="tag tag-accent">3D Print</span>
+            <span class="tag tag-accent">Furniture</span>
+            <span class="tag tag-accent">Objects</span>
+            <span class="tag">Torino</span>
+            <span class="tag">2026</span>
+          </div>
+        </div>
+        <div class="statement-right">
+          <p class="statement-pull">"Form follows material behavior and <em>production methods</em>"</p>
+          <div class="divider"></div>
+          <div class="voice-item" style="border-bottom:none; padding:0; grid-template-columns:1fr;">
+            <span class="voice-trait" style="margin-bottom:12px; display:block;">Core values</span>
+            <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+              <li
+                style="font-size:14px; font-weight:300; color:#555; padding-left:16px; border-left:2px solid var(--accent);">
+                Honesty in process and material</li>
+              <li
+                style="font-size:14px; font-weight:300; color:#555; padding-left:16px; border-left:2px solid rgba(0,0,0,0.1);">
+                Constraint as generative force</li>
+              <li
+                style="font-size:14px; font-weight:300; color:#555; padding-left:16px; border-left:2px solid rgba(0,0,0,0.1);">
+                Environmental responsibility</li>
+              <li
+                style="font-size:14px; font-weight:300; color:#555; padding-left:16px; border-left:2px solid rgba(0,0,0,0.1);">
+                Legibility of making</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 03 LOGO -->
+  <section class="slide" id="logo">
+    <div class="slide-inner">
+      <p class="slide-number">03</p>
+      <p class="slide-title">Logo &amp; Mark</p>
+
+      <!-- Variants -->
+      <div class="logo-variants">
+        <div class="logo-cell bg-dark">
+          <img src="./logo/mainLogoWhite.svg" alt="Warpato - on dark">
+          <span class="logo-cell-label label-dark">Primary - dark background</span>
+        </div>
+        <div class="logo-cell bg-light">
+          <img src="./logo/mainLogoBlack.svg" alt="Warpato - on dark">
+          <span class="logo-cell-label label-light">Primary - light background</span>
+        </div>
+        <div class="logo-cell bg-dark">
+          <img src="./logo/logoOnlyWhite.svg" alt="Warpato - on dark">
+          <span class="logo-cell-label label-dark">No accent color - dark background</span>
+        </div>
+        <div class="logo-cell bg-light">
+          <img src="./logo/logoOnlyBlack.svg" alt="Warpato - on accent">
+          <span class="logo-cell-label label-light">No accent color - light background</span>
+        </div>
+        <div class="logo-cell bg-accent" style="grid-column: span 2;">
+          <img src="./logo/logoOnOrange.svg" alt="Warpato - on accent">
+          <span class="logo-cell-label label-accent">On accent (safety orange)</span>
+        </div>
+        <div class="logo-cell bg-dark" style="grid-column: span 2;">
+          <img src="./logo/mainLogoWhite.svg" alt="Warpato - large display" style="width: min(560px, 70%);">
+          <span class="logo-cell-label label-dark">Display - large format</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Clear space -->
+      <p class="slide-title" style="margin-bottom: 24px;">Clear Space</p>
+      <div class="clearspace-demo" style="max-width: 600px; margin-bottom: 12px; background: var(--dark);">
+        <div class="clearspace-line-h top"></div>
+        <div class="clearspace-line-h bottom"></div>
+        <div class="clearspace-line-v left"></div>
+        <div class="clearspace-line-v right"></div>
+        <img src="./logo/mainLogoWhite.svg" alt="Clear space demo"
+          style="width: 55%; height: auto; position: relative; z-index: 1;">
+      </div>
+      <p style="font-size: 12px; font-weight: 300; color: var(--gray); margin-bottom: 48px;">Minimum clear space =
+        height of the wordmark 'W'. Never crowd the logo with competing elements.</p>
+
+      <!-- Rules -->
+      <p class="slide-title" style="margin-bottom: 24px;">Usage Rules</p>
+      <div class="logo-rules">
+        <div class="logo-rule-card do">
+          <p class="logo-rule-status">Do</p>
+          <p class="logo-rule-text">Use the logo on solid backgrounds only - dark, light, accent, or the approved
+            blue-gray.</p>
+        </div>
+        <div class="logo-rule-card do">
+          <p class="logo-rule-status">Do</p>
+          <p class="logo-rule-text">Maintain the orange bar as part of the mark at all times. Never crop or obscure it.
+          </p>
+        </div>
+        <div class="logo-rule-card dont">
+          <p class="logo-rule-status">Don't</p>
+          <p class="logo-rule-text">Do not rotate, skew, stretch, or recolor the wordmark. The warp is intentional -
+            don't add to it.</p>
+        </div>
+        <div class="logo-rule-card dont">
+          <p class="logo-rule-status">Don't</p>
+          <p class="logo-rule-text">Do not place on photographic backgrounds without a solid color overlay underneath.
+          </p>
+        </div>
+        <div class="logo-rule-card dont">
+          <p class="logo-rule-status">Don't</p>
+          <p class="logo-rule-text">Do not apply drop shadows, gradients, or any effects to the logo.</p>
+        </div>
+        <div class="logo-rule-card note">
+          <p class="logo-rule-status">Note</p>
+          <p class="logo-rule-text">The drooping curves reference the warp 3D-printed forms undergo off the build plate
+            - this formal logic is the identity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 04 COLOR -->
+  <section class="slide" id="color">
+    <div class="slide-inner">
+      <p class="slide-number">04</p>
+      <p class="slide-title">Color Palette</p>
+
+      <div class="color-grid">
+        <div class="color-swatch sw-dark">
+          <span class="color-swatch-name">Near Black</span>
+          <span class="color-swatch-hex">#1A1A1A</span>
+          <span class="color-swatch-role">Primary Dark</span>
+        </div>
+        <div class="color-swatch sw-light">
+          <span class="color-swatch-name">White(kinda)</span>
+          <span class="color-swatch-hex">#F4F4F4</span>
+          <span class="color-swatch-role">Primary Light</span>
+        </div>
+        <div class="color-swatch sw-accent">
+          <span class="color-swatch-name">Safety Orange</span>
+          <span class="color-swatch-hex">#FF4400</span>
+          <span class="color-swatch-role">Accent</span>
+        </div>
+        <div class="color-swatch sw-gray">
+          <span class="color-swatch-name">Mid Gray</span>
+          <span class="color-swatch-hex">#757575</span>
+          <span class="color-swatch-role">Supporting</span>
+        </div>
+        <div class="color-swatch sw-blue">
+          <span class="color-swatch-name">Blue Gray</span>
+          <span class="color-swatch-hex">#D1E0E8</span>
+          <span class="color-swatch-role">Secondary</span>
+        </div>
+      </div>
+
+      <div class="color-usage">
+        <div class="color-usage-item">
+          <h4>Primary Pairings</h4>
+          <div class="color-pair">
+            <div class="color-pair-dot" style="background: var(--dark);"></div>
+            <div class="color-pair-dot" style="background: var(--light); border: 1px solid rgba(0,0,0,0.1);"></div>
+            <div class="color-pair-dot" style="background: var(--accent);"></div>
+          </div>
+          <p>Near-black backgrounds with white(kinda) text and safety orange accents is the primary combination. Used
+            for hero, cover, and editorial moments.</p>
+        </div>
+        <div class="color-usage-item">
+          <h4>Light Mode</h4>
+          <div class="color-pair">
+            <div class="color-pair-dot" style="background: var(--light); border: 1px solid rgba(0,0,0,0.1);"></div>
+            <div class="color-pair-dot" style="background: var(--dark);"></div>
+            <div class="color-pair-dot" style="background: var(--gray);"></div>
+          </div>
+          <p>White(kinda) or white backgrounds with dark text for body copy sections. Mid gray for secondary labels,
+            captions, and supporting text.</p>
+        </div>
+        <div class="color-usage-item">
+          <h4>Accent Usage</h4>
+          <div class="color-pair">
+            <div class="color-pair-dot" style="background: var(--accent);"></div>
+          </div>
+          <p>Safety Orange is reserved for rules, bars, call-to-actions, and key typographic emphasis. Never used as a
+            background for extended body text.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 05 TYPOGRAPHY -->
+  <section class="slide" id="typography">
+    <div class="slide-inner">
+      <p class="slide-number">05</p>
+      <p class="slide-title">Typography</p>
+
+      <!-- Font pairing header -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px; margin-bottom:3px;">
+        <div style="background:var(--dark); padding:32px 36px;">
+          <p
+            style="font-family:var(--font-display); font-size:11px; font-weight:700; letter-spacing:var(--tracking-wider); text-transform:uppercase; color:var(--accent); margin-bottom:10px;">
+            Display / Heading / Subheading</p>
+          <p
+            style="font-family:var(--font-display); font-size:32px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--light); line-height:1;">
+            Jost</p>
+          <p
+            style="font-family:var(--font); font-size:12px; font-weight:300; color:rgba(255,255,255,0.35); margin-top:10px; letter-spacing:0.04em;">
+            Geometric sans · Uppercase only · Weights 400 500 700</p>
+        </div>
+        <div style="background:var(--white); padding:32px 36px; border:1px solid rgba(0,0,0,0.06);">
+          <p
+            style="font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:var(--tracking-wider); text-transform:uppercase; color:var(--accent); margin-bottom:10px;">
+            Body / Label / Caption / UI</p>
+          <p style="font-family:var(--font); font-size:32px; font-weight:400; color:var(--dark); line-height:1;">Inter
+          </p>
+          <p
+            style="font-family:var(--font); font-size:12px; font-weight:300; color:var(--gray); margin-top:10px; letter-spacing:0.04em;">
+            Humanist sans · Sentence case · Weights 300 400 500 700</p>
+        </div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="type-meta-name">Display</span>
+            <span class="type-meta-spec">Jost 700<br>Uppercase · tracked wide</span>
+          </div>
+          <div class="type-preview">
+            <span class="t-display">Warpato</span>
+          </div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="type-meta-name">Heading</span>
+            <span class="type-meta-spec">Jost 500<br>Uppercase · tracked mid</span>
+          </div>
+          <div class="type-preview">
+            <span class="t-heading">First Objects</span>
+          </div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="type-meta-name">Subheading</span>
+            <span class="type-meta-spec">Jost 400<br>Uppercase · tracked wide</span>
+          </div>
+          <div class="type-preview">
+            <span class="t-subheading">Design constrained by making</span>
+          </div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="type-meta-name">Body</span>
+            <span class="type-meta-spec">Inter 400<br>Sentence case · lh 1.85</span>
+          </div>
+          <div class="type-preview">
+            <span class="t-body">Layer lines are not defects to be hidden. Fold radii are not compromises. Seams
+              are not weaknesses. They are the signature of a methodology that takes the making seriously.</span>
+          </div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="type-meta-name">Label</span>
+            <span class="type-meta-spec">Inter 700<br>Uppercase · tracked widest</span>
+          </div>
+          <div class="type-preview">
+            <span class="t-label">01 - Material</span>
+          </div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <span class="type-meta-name">Caption</span>
+            <span class="type-meta-spec">Inter 300<br>Sentence case · gray</span>
+          </div>
+          <div class="type-preview">
+            <span class="t-caption">Side table - PLA, recycled filament - Torino, 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Safety Orange combinations -->
+      <p class="slide-title" style="margin-top:64px; margin-bottom:24px;">With Safety Orange</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px; margin-bottom:3px;">
+
+        <!-- Dark bg: orange label + light heading -->
+        <div style="background:var(--dark); padding:48px;">
+          <p
+            style="font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:var(--tracking-wider); text-transform:uppercase; color:var(--accent); margin-bottom:16px;">
+            01 - Process</p>
+          <p
+            style="font-family:var(--font-display); font-size:clamp(28px,3.5vw,44px); font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--light); line-height:1.1; margin-bottom:20px;">
+            The making<br>is the style.</p>
+          <p
+            style="font-family:var(--font); font-size:14px; font-weight:300; line-height:1.8; color:rgba(255,255,255,0.5);">
+            Jost heading on dark, Inter body below. Safety orange labels anchor section identity.</p>
+        </div>
+
+        <!-- Light bg: orange accent in heading -->
+        <div style="background:var(--white); padding:48px; border:1px solid rgba(0,0,0,0.06);">
+          <p
+            style="font-family:var(--font-display); font-size:clamp(28px,3.5vw,44px); font-weight:300; line-height:1.15; color:var(--dark); margin-bottom:20px;">
+            Form follows material behavior<br> and <span style="color:var(--accent); font-weight:700;">production
+              methods.</span></p>
+          <p style="font-family:var(--font); font-size:14px; font-weight:400; line-height:1.8; color:#555;">Orange
+            weight contrast inside a Jost display string. One word, maximum emphasis - use sparingly.</p>
+        </div>
+
+        <!-- Orange bg: reversed white type -->
+        <div style="background:var(--accent); padding:48px;">
+          <p
+            style="font-family:var(--font-display); font-size:clamp(28px,3.5vw,44px); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--white); line-height:1.1; margin-bottom:20px;">
+            Still<br>finding<br>its form.</p>
+          <p
+            style="font-family:var(--font); font-size:14px; font-weight:400; line-height:1.7; color:rgba(255,255,255,0.7);">
+            Jost on safety orange. White only - no dark text on orange. Reserve for CTA and cover moments.</p>
+        </div>
+
+        <!-- Dark bg: orange rule + body -->
+        <div style="background:var(--dark); padding:48px; display:flex; flex-direction:column; gap:20px;">
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div style="width:32px; height:3px; background:var(--accent); flex-shrink:0;"></div>
+            <p
+              style="font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:var(--tracking-wider); text-transform:uppercase; color:var(--accent);">
+              Object 01 - 2026</p>
+          </div>
+          <p
+            style="font-family:var(--font-display); font-size:22px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--light);">
+            Side Table</p>
+          <p
+            style="font-family:var(--font); font-size:14px; font-weight:300; line-height:1.8; color:rgba(255,255,255,0.5);">
+            PLA, recycled post-industrial filament. 0.4mm nozzle, 0.2mm layers. The warp is intentional.</p>
+          <div style="width:100%; height:1px; background:rgba(255,68,0,0.25);"></div>
+          <p
+            style="font-family:var(--font); font-size:11px; font-weight:300; letter-spacing:0.04em; color:rgba(255,255,255,0.25);">
+            Orange rule as structural divider. Keeps hierarchy without competing with the heading.</p>
+        </div>
+
+      </div>
+
+      <div class="type-rules">
+        <div class="type-rule-card">
+          <h4>Casing</h4>
+          <p>Jost display and headings are always uppercase. Inter body and captions are sentence case. Never title case
+            - it reads as generic.</p>
+        </div>
+        <div class="type-rule-card">
+          <h4>Orange as emphasis</h4>
+          <p>Safety orange appears in labels, rules, and single-word accents within headings. Never color a full
+            sentence orange - maximum one accent per typographic unit.</p>
+        </div>
+        <div class="type-rule-card">
+          <h4>Fallbacks</h4>
+          <p>Jost → Futura, Century Gothic. Inter → system-ui, -apple-system, sans-serif. Never mix fallbacks: if Jost
+            fails, fall back to a geometric; if Inter fails, fall back to a humanist.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 06 PATTERNS -->
+  <section class="slide" id="patterns">
+    <div class="slide-inner">
+      <p class="slide-number" style="color:rgba(255,255,255,0.3);">06</p>
+      <p class="slide-title">Patterns</p>
+
+      <div class="pattern-grid">
+        <div class="pattern-card">
+          <img class="bg" src="./pattern/pattern1.svg" alt="Pattern 1">
+          <div class="pattern-card-info">
+            <p class="pattern-card-name">Pattern 01</p>
+            <p class="pattern-card-desc">Orange bg · white diagonal lines · bottom-half crop</p>
+          </div>
+        </div>
+        <div class="pattern-card">
+          <img class="bg" src="./pattern/pattern2.svg" alt="Pattern 2">
+          <div class="pattern-card-info">
+            <p class="pattern-card-name">Pattern 02</p>
+            <p class="pattern-card-desc">Dark bg · orange diagonal lines · primary texture</p>
+          </div>
+        </div>
+        <div class="pattern-card">
+          <img class="bg" src="./pattern/pattern3.svg" alt="Pattern 3">
+          <div class="pattern-card-info">
+            <p class="pattern-card-name">Pattern 03</p>
+            <p class="pattern-card-desc">Dark bg · blue-gray diagonals · mirrored direction</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pattern-usage-grid" style="margin-top: 3px;">
+        <div class="pattern-usage-card">
+          <h4>Opacity</h4>
+          <p>Patterns are always used at reduced opacity (8–20%) as backgrounds or accent strips. Never at full opacity
+            as a standalone element.</p>
+        </div>
+        <div class="pattern-usage-card">
+          <h4>Pairing</h4>
+          <p>Pattern 02 pairs with dark backgrounds. Pattern 01 on accent (orange) backgrounds. Pattern 03 for secondary
+            dark contexts. Do not mix patterns in a single layout zone.</p>
+        </div>
+        <div class="pattern-usage-card">
+          <h4>Reference</h4>
+          <p>The diagonal hatch references the layer-line orientation of FDM printing - the same manufacturing logic
+            that defines the object forms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 07 VOICE & TONE -->
+  <section class="slide" id="voice">
+    <div class="slide-inner">
+      <p class="slide-number">07</p>
+      <p class="slide-title">Voice &amp; Tone</p>
+
+      <div class="voice-layout">
+        <div class="voice-column">
+          <h3>Characteristics</h3>
+          <div class="voice-item">
+            <span class="voice-trait">Direct</span>
+            <span class="voice-desc">Say exactly what you mean. No marketing softener. The object does what it
+              does.</span>
+          </div>
+          <div class="voice-item">
+            <span class="voice-trait">Technical</span>
+            <span class="voice-desc">Use process vocabulary without apology. The audience is curious about how things
+              are made.</span>
+          </div>
+          <div class="voice-item">
+            <span class="voice-trait">Honest</span>
+            <span class="voice-desc">Acknowledge constraints and limitations. They are not weaknesses - they are the
+              design brief.</span>
+          </div>
+          <div class="voice-item">
+            <span class="voice-trait">Precise</span>
+            <span class="voice-desc">Specific over vague. "PLA, 0.4mm nozzle" over "sustainable materials". Numbers,
+              materials, methods.</span>
+          </div>
+          <div class="voice-item">
+            <span class="voice-trait">Restrained</span>
+            <span class="voice-desc">Minimal punctuation. No exclamation marks. Let the work speak first, language
+              second.</span>
+          </div>
+        </div>
+        <div class="voice-column">
+          <h3>Examples</h3>
+          <div class="voice-examples">
+            <div class="voice-example">
+              <p class="voice-example-label do">Do</p>
+              <p class="voice-example-text">"Side table. PLA, recycled post-industrial filament. The warp is
+                intentional."</p>
+            </div>
+            <div class="voice-example">
+              <p class="voice-example-label dont">Don't</p>
+              <p class="voice-example-text">"Introducing our beautiful new eco-friendly side table, crafted with love
+                using sustainable materials!"</p>
+            </div>
+            <div class="voice-example">
+              <p class="voice-example-label do">Do</p>
+              <p class="voice-example-text">"Warpato is still finding its form. Follow the process."</p>
+            </div>
+            <div class="voice-example">
+              <p class="voice-example-label dont">Don't</p>
+              <p class="voice-example-text">"Exciting things are coming very soon - stay tuned for amazing
+                announcements!"</p>
+            </div>
+            <div class="voice-example">
+              <p class="voice-example-label do">Do</p>
+              <p class="voice-example-text">"The layer line is not a defect. It is a signature."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 08 USAGE EXAMPLES -->
+  <section class="slide" id="usage">
+    <div class="slide-inner">
+      <p class="slide-number">08</p>
+      <p class="slide-title">Applications</p>
+
+      <div class="usage-grid">
+
+        <div class="usage-card">
+          <div class="usage-card-preview" style="background: #e8e8e8; gap: 16px;">
+            <div class="mini-post">
+              <img class="mini-post-pattern" src="./pattern/pattern2.svg" alt="" aria-hidden="true">
+              <div class="mini-post-logo"><img src="./logo/mainLogoWhite.svg" alt="Warpato"></div>
+              <div class="mini-post-text">
+                <p>Form follows material behavior and production methods.</p>
+              </div>
+              <div class="mini-post-bar"></div>
+            </div>
+            <div class="mini-story">
+              <img class="mini-story-pattern" src="./pattern/pattern1.svg" alt="" aria-hidden="true">
+              <div class="mini-story-logo"><img src="./logo/logoOnOrange.svg" alt="Warpato"></div>
+            </div>
+          </div>
+          <div class="usage-card-info">
+            <h4>Instagram Templates</h4>
+            <p>Post (1080x1080) and Story (1080x1920) templates with correct brand colors, patterns, and logo placement.
+              See <code>instagram-post-*.html</code> and <code>instagram-story-*.html</code>.</p>
+          </div>
+        </div>
+
+        <div class="usage-card">
+          <div class="usage-card-preview" style="background: #ddd; gap: 24px;">
+            <div class="mini-letterhead">
+              <div class="mini-lh-top">
+                <img src="./logo/mainLogoWhite.svg" alt="Warpato">
+                <span>Torino</span>
+              </div>
+              <div class="mini-lh-body">
+                <div class="mini-lh-line"></div>
+                <div class="mini-lh-line"></div>
+                <div class="mini-lh-line"></div>
+                <div class="mini-lh-line"></div>
+              </div>
+              <div class="mini-lh-footer"></div>
+            </div>
+            <div class="mini-packaging">
+              <img src="./logo/mainLogoWhite.svg" alt="Warpato">
+              <div class="mini-packaging-rule"></div>
+              <span class="mini-packaging-text">Object 01</span>
+            </div>
+          </div>
+          <div class="usage-card-info">
+            <h4>Print &amp; Packaging</h4>
+            <p>Letterhead and packaging use the dark background with light logo variant. Accent orange bar runs along
+              the bottom edge. Always 5mm minimum margin from any edge.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <img src="./logo/mainLogoWhite.svg" alt="Warpato">
+      <span class="doc-footer-meta">Brand Identity Guidelines v1.0 - 2026</span>
+      <span class="doc-footer-meta">Torino - Warpato</span>
+    </div>
+  </footer>
+
+</body>
+
+</html>

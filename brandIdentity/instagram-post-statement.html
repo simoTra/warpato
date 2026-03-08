@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!--
+  INSTAGRAM POST TEMPLATE — Brand Statement
+  Dimensions: 1080×1080px (1:1)
+
+  HOW TO USE:
+  1. Open in browser
+  2. Set browser zoom to 100%
+  3. Use DevTools to set viewport to 1080×1080
+  4. Screenshot the .post wrapper
+  OR: Print > Save as PDF (1080×1080pt page, no margin)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Warpato — Post Template: Statement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark:   #1A1A1A;
+      --light:  #F4F4F4;
+      --accent: #FF4400;
+      --gray:   #757575;
+      --blue:   #D1E0E8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #888;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Jost', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---- POST FRAME ---- */
+    .post {
+      width: 1080px;
+      height: 1080px;
+      position: relative;
+      background: var(--dark);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* Pattern overlay */
+    .post-pattern {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    /* Top: brand mark */
+    .post-logo {
+      position: absolute;
+      top: 64px;
+      left: 64px;
+      z-index: 2;
+    }
+    .post-logo img {
+      height: 34px;
+      width: auto;
+    }
+
+    /* Center: quote */
+    .post-quote {
+      position: absolute;
+      top: 50%;
+      left: 64px;
+      right: 64px;
+      transform: translateY(-55%);
+      z-index: 2;
+    }
+    .post-quote-mark {
+      font-size: 120px;
+      line-height: 0.6;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 24px;
+      display: block;
+    }
+    .post-quote-text {
+      font-size: 58px;
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--light);
+      letter-spacing: -0.01em;
+    }
+    .post-quote-text em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    /* Bottom bar */
+    .post-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: var(--accent);
+      z-index: 3;
+    }
+    .post-bottom {
+      position: absolute;
+      bottom: 22px;
+      left: 64px;
+      right: 64px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .post-handle {
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+    .post-tag {
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.25);
+    }
+
+    @media print {
+      body { margin: 0; background: none; }
+      .post { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="post">
+    <img class="post-pattern" src="./pattern/pattern2.svg" alt="" aria-hidden="true">
+
+    <div class="post-logo">
+      <img src="./logo/mainLogoWhite.svg" alt="Warpato">
+    </div>
+
+    <div class="post-quote">
+      <span class="post-quote-mark">"</span>
+      <p class="post-quote-text">Materials have memory, and they resist being forced into shapes that <em>ignore it.</em></p>
+    </div>
+
+    <div class="post-bottom">
+      <span class="post-handle">@warpato</span>
+      <span class="post-tag">#designconstrainedbymaking</span>
+    </div>
+    <div class="post-footer"></div>
+  </div>
+</body>
+</html>

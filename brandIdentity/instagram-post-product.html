@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!--
+  INSTAGRAM POST TEMPLATE — Product
+  Dimensions: 1080×1080px (1:1)
+
+  HOW TO USE:
+  1. Open in browser
+  2. Set browser zoom to 100%
+  3. Use DevTools to set viewport to 1080×1080
+  4. Replace the .img-placeholder div with an <img> tag pointing to your product photo
+  5. Screenshot the .post wrapper
+  OR: Print > Save as PDF (no margin)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Warpato — Post Template: Product</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark:   #1A1A1A;
+      --light:  #F4F4F4;
+      --accent: #FF4400;
+      --gray:   #757575;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #888;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Jost', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .post {
+      width: 1080px;
+      height: 1080px;
+      position: relative;
+      background: var(--dark);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Image area — top 78% */
+    .post-image {
+      flex: 0 0 840px;
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: #2a2a2a;
+      border: 2px dashed rgba(255,255,255,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .img-placeholder svg { opacity: 0.2; }
+    .img-placeholder span {
+      font-size: 18px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+    }
+    /* When replacing with real image, use this class: */
+    .post-image img.product-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Brand bar — bottom 22% */
+    .post-bar {
+      flex: 1;
+      background: var(--dark);
+      border-top: 4px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 64px;
+      position: relative;
+    }
+    .post-bar-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .post-bar-name {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--light);
+    }
+    .post-bar-caption {
+      font-size: 18px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.05em;
+    }
+    .post-bar-logo img {
+      height: 28px;
+      width: auto;
+      opacity: 0.9;
+    }
+
+    @media print {
+      body { margin: 0; background: none; }
+      .post { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="post">
+
+    <div class="post-image">
+      <!-- Replace this div with: <img class="product-photo" src="path/to/photo.jpg" alt="Object name"> -->
+      <div class="img-placeholder">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="60" height="60" stroke="white" stroke-width="2" stroke-dasharray="6 4"/>
+          <circle cx="22" cy="22" r="7" stroke="white" stroke-width="2"/>
+          <path d="M2 44L20 28L32 38L46 24L62 44" stroke="white" stroke-width="2"/>
+        </svg>
+        <span>Product image</span>
+      </div>
+    </div>
+
+    <div class="post-bar">
+      <div class="post-bar-left">
+        <!-- Edit object name and caption below -->
+        <span class="post-bar-name">Object 01</span>
+        <span class="post-bar-caption">Side table — PLA, recycled filament — 2025</span>
+      </div>
+      <div class="post-bar-logo">
+        <img src="./logo/mainLogoWhite.svg" alt="Warpato">
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
