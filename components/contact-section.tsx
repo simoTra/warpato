@@ -40,9 +40,7 @@ export default function ContactSection() {
           </h2>
 
           <p className="text-[15px] font-light text-white/75 leading-[1.9] mb-12 max-w-105">
-            Follow the process. Lorem ipsum dolor sit amet, consectetur
-            adipiscing elit, sed do eiusmod tempor incididunt ut labore et
-            dolore magna aliqua.
+            Follow the process.
           </p>
 
           <div className="flex gap-4 flex-wrap">

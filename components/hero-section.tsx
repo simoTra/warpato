@@ -45,7 +45,7 @@ export default function HeroSection() {
               alt="Warpato"
               width={680}
               height={120}
-              className="max-w-[min(680px,75vw)] h-auto"
+              className="max-w-[min(680px,75vw)] h-auto mx-auto md:mx-0"
               priority
             />
           </motion.div>

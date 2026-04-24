@@ -66,7 +66,6 @@ export default function AboutSection() {
               quae ab illo inventore veritatis et quasi architecto beatae vitae.
             </p>
 
-            {/* Tags */}
             <div className="flex flex-wrap gap-2 pt-6">
               {["3D Print", "Furniture", "Objects"].map((tag) => (
                 <span
